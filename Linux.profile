@@ -9,6 +9,7 @@ export EDITOR=nvim
 export POWERSHELL_TELEMETRY_OPTOUT=1
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export WORKFLOW_DIR=~/Programming/personal/workflow
+export XDG_SCREENSHOTS_DIR=~/Pictures/screenshots
 
 export PATH="$PATH:$HOME/.local/bin:$WORKFLOW_DIR/git/custom commands"
 
