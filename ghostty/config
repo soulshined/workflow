@@ -16,6 +16,8 @@ confirm-close-surface = false
 # Remove ugly programming ligatures
 font-feature = -calt
 resize-overlay = never
+window-padding-y = 0
+window-padding-balance = true
 
 #region KEYBINDS
 keybind = clear
