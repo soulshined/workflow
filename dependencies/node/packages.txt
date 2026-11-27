@@ -1,3 +1,0 @@
-npm
-vscode-langservers-extracted
-fthtml
