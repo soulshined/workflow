@@ -3,7 +3,7 @@
 	path = $Env:WORKFLOW_DIR/git/.gitconfig
 
 [core]
-	excludesfile = $Env:WORKFLOW_DIR/git/.gitconfig
+	excludesfile = $Env:WORKFLOW_DIR/git/.gitignore_global
 
 [init]
 	templatedir = $Env:WORKFLOW_DIR/git/.git-templatedir

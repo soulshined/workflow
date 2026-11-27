@@ -164,6 +164,9 @@ label:focus {
 #custom-media.custom-vlc {
     background-color: #ffa000;
 }
+#custom-hyprlauncher {
+	margin-right: 8px;
+}
 
 #tray {
     background-color: @light-green;

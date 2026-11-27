@@ -18,6 +18,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	end,
 })
 
+-- highlight yanked
+vim.api.nvim_create_autocmd("TextYankPost", {
+	group = vim.api.nvim_create_augroup('freer.highlight.yanked', { clear = true }),
+	pattern = '*',
+	desc = 'highlight selection on yank',
+	callback = function()
+		vim.highlight.on_yank({ timeout = 200, visual = true })
+	end,
+})
+
 -- remove trailing whitespace before save
 vim.api.nvim_create_autocmd('BufWritePre', {
 	callback = function()

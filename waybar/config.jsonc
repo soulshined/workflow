@@ -1,6 +1,6 @@
 // -*- mode: jsonc -*-
 {
-	"output": "DP-5",
+	"output": "DP-6",
 	"height": 25, // Waybar height (to be removed for auto height)
 	"icon-size": 24,
 	"spacing": 4, // Gaps between modules (4px)
@@ -8,6 +8,7 @@
 	// Choose the order of the modules
 	"modules-left": [
 		"hyprland/workspaces",
+		"custom/hyprlauncher",
 		"group/media"
 	],
 	"modules-center": [
@@ -46,6 +47,11 @@
 			"active": "",
 			"default": ""
 		}
+	},
+	"custom/hyprlauncher": {
+		"format": "🔍︎",
+		"tooltip" : false,
+		"on-click" : "hyprlauncher"
 	},
 	"custom/media-player": {
 		"format": "󰽴",
@@ -138,7 +144,13 @@
 	},
 	"clock": {
 		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-		"format-alt": "{:%Y-%m-%d}"
+		"format-alt": "{:%Y-%m-%d}",
+		"calendar": {
+			"mode": "month",
+			"format": {
+				"today": "<span color='#bcb295'><b><u>{}</u></b></span>"
+			}
+		}
 	},
 	"clock#utc": {
 		"timezone": "UTC",
