@@ -21,24 +21,13 @@ vim.g.maplocalleader = '\\'
 vim.opt.timeoutlen = 300
 vim.opt.completeopt = 'menu,menuone,preview,popup,noinsert,fuzzy'
 vim.opt.winborder = 'double'
-vim.opt.exrc = true
+vim.opt.exrc = true -- supports project specific configurations
+
 -- root a session at the session file's directory, not the cwd it was saved from
 vim.opt.sessionoptions:remove('curdir')
 vim.opt.sessionoptions:append('sesdir')
 
-vim.g.netrw_preview = 1
-vim.g.netrw_liststyle = 3
-vim.g.netrw_alto = 0
-
-require('config.autocmds')
-require('config.keymaps')
-require('config.vt')
-require('config.netrw')
+require('configs')
 require('plugins')
-require('lsp')
 
-if not vim.fn.has('win32') then
-	vim.schedule(function()
-		vim.opt.clipboard = 'unnamedplus'
-	end)
-end
+require('lsp')

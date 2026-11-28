@@ -1,6 +1,13 @@
 vim.pack.add({{ src = 'https://github.com/lewis6991/gitsigns.nvim' }})
 
 require('gitsigns').setup {
+	signs_staged_enable = true,
+	signcolumn = true,
+	attach_to_untracked = false,
+	watch_gitdir = {
+		follow_files = true
+	},
+	current_line_blame = false,
 	on_attach = function(buffer)
 		local gitsigns = require('gitsigns')
 
@@ -50,12 +57,10 @@ require('gitsigns').setup {
 		map('n', '<Leader>gD', function()
 		  gitsigns.diffthis('~')
 		end)
-
-		-- map('n', '<Leader>hQ', function() gitsigns.setqflist('all') end)
-		-- map('n', '<Leader>hq', gitsigns.setqflist)
-
-		-- Toggles
-		-- map('n', '<Leader>gb', gitsigns.toggle_current_line_blame)
 	end
 }
 
+vim.api.nvim_set_hl(0, 'GitSignsAdd', { fg = '#98c379' })
+vim.api.nvim_set_hl(0, 'GitSignsChange', { fg = '#e5c07b' })
+vim.api.nvim_set_hl(0, 'GitSignsDelete', { fg = '#e06c75' })
+vim.api.nvim_set_hl(0, 'GitSignsUntracked', { fg = '#61afef' })

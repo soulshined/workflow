@@ -2,7 +2,7 @@ amd-ucode
 base
 blender
 btop
-cider
+lazygit
 dunst
 efibootmgr
 firefox

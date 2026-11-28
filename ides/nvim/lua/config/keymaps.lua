@@ -14,7 +14,7 @@ vim.api.nvim_set_keymap('n', '<M-S-Up>', ':t -1<CR>', { desc = 'Duplicate line u
 vim.api.nvim_set_keymap('n', '<M-S-Down>', ':t.<CR>', { desc = 'Duplicate line down', noremap = true })
 -- this doesn't work as good as normal mode, i don't like how the cursor moves to the left each time
 vim.api.nvim_set_keymap('i', '<M-S-Up>', '<Esc>:t -1<CR>i', { desc = 'Duplicate line up', noremap = true })
-vim.api.nvim_set_keymap('i', '<M-S-Down>', '<Esc>:t.<CR>i', { desc = 'Duplicate line up', noremap = true })
+vim.api.nvim_set_keymap('i', '<M-S-Down>', '<Esc>:t.<CR>i', { desc = 'Duplicate line down', noremap = true })
 
 -- move cursor
 vim.api.nvim_set_keymap('n', '<Home>', '^', { desc = 'Goto start of line' })
@@ -33,10 +33,17 @@ vim.keymap.set('n', '<M-S-f>', function()
 	vim.lsp.buf.format()
 end, { desc = 'Format Document' })
 
--- this prevents you from using normal keymaps - want that for windows
--- vim.keymap.set('n', '<C-`>', function()
--- 	vim.api.nvim_open_win(0, true, { height = 10, split = 'below' })
--- 	vim.cmd([[terminal]])
--- 	vim.cmd([[startinsert]])
--- end, { desc = 'Open terminal in bottom of window' })
---
+-- diffs
+vim.keymap.set("n", "<leader>gdc", function()
+  local ftype = vim.bo.filetype
+  vim.cmd("vnew")
+  vim.bo.buftype = "nofile"
+  vim.bo.bufhidden = "wipe"
+  vim.api.nvim_buf_set_lines(0, 0, -1, false,
+    vim.fn.split(vim.fn.getreg("+"), "\n"))
+  vim.bo.filetype = ftype
+  vim.cmd("diffthis")     -- scratch window currently in
+  vim.cmd("wincmd w")     -- hop to original buffer
+  vim.cmd("diffthis")
+  vim.cmd("wincmd p")     -- back to scratch, cursor parked here
+end, { desc = "Diff buffer vs clipboard" })
