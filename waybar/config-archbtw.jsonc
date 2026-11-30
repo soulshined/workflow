@@ -1,0 +1,5 @@
+// -*- mode: jsonc -*-
+{
+	"include": "~/.config/waybar/config.jsonc",
+	"output": "DP-6"
+}

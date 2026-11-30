@@ -1,10 +1,8 @@
 [user]
 	name = Freer
 
-[http "github.com"]
-	[user]
-		email = soulshined@users.noreply.github.com
-		signingkey = 2E6663FE7460DA9B
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+	path = .gitconfig.github
 
 [includeIf "hasconfig:remote.*.url:sfgmembers@vs-ssh.visualstudio.com**"]
 	path = .gitconfig.work
@@ -15,6 +13,12 @@
 	eol = lf
 	editor = nvim
 	symlinks = true
+
+[gpg "ssh"]
+	defaultKeyCommand = ssh-add -L
+
+[gpg]
+	format = ssh
 
 [commit]
 	gpgsign = true
