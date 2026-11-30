@@ -1,9 +1,5 @@
-if [ ! -S ~/.ssh/ssh_auth_sock ]; then
-	eval `ssh-agent`
-	ln -sf "$SSH_AUTH_SOCK" ~/.ssh/ssh_auth_sock
-fi
-
-export SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock
+export PROTON_PASS_PERSONAL_ACCESS_TOKEN="$(cat /home/archbtw/.ssh-pat)"
+export SSH_AUTH_SOCK=/home/archbtw/.ssh/proton-pass-agent.sock
 
 export EDITOR=nvim
 export POWERSHELL_TELEMETRY_OPTOUT=1
@@ -16,5 +12,3 @@ export PATH="$PATH:$HOME/.local/bin:$WORKFLOW_DIR/git/custom commands:$HOME/.dot
 
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
-
-ssh-add ~/.ssh/gh

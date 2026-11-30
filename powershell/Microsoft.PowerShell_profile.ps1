@@ -69,3 +69,4 @@ $Env:PSModulePath += $PATH_SEP + "$Env:WORKFLOW_DIR/powershell/Modules"
 Set-Alias vim -Value nvim
 Set-Alias Set-Clipboard -Value wl-copy
 Set-Alias ec -Value Edit-Config
+Set-Alias pass pass-cli

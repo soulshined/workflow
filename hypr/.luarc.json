@@ -1,0 +1,14 @@
+{
+	"workspace": {
+		"library": [
+			"/usr/share/hypr/stubs"
+		]
+	},
+    "diagnostics.globals": [
+        "vim",
+        "vim.api",
+        "vim.g",
+        "vim.fn",
+        "file_exists"
+    ]
+}
